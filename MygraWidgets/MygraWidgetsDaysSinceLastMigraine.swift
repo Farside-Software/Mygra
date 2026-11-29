@@ -97,7 +97,7 @@ private struct DaysSinceLastMigraineView: View {
         VStack(alignment: .leading, spacing: 2) {
             Label("Mygra", systemImage: "brain.head.profile.fill")
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(Color.mygraPurpleInk)
+                .foregroundStyle(Color.mygraPurple)
             Spacer(minLength: 0)
             Text(String(entry.daysSince))
                 .font(.system(size: family == .systemSmall ? 64 : 76, weight: .semibold, design: .rounded))
