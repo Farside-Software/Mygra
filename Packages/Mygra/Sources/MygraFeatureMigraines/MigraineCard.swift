@@ -23,7 +23,7 @@ struct MigraineCard<Content: View, Trailing: View>: View {
     init(
         _ title: LocalizedStringKey,
         systemImage: String,
-        tint: Color = .mygraPurple,
+        tint: Color = .mygraPurpleInk,
         @ViewBuilder trailing: () -> Trailing = { EmptyView() },
         @ViewBuilder content: () -> Content
     ) {
@@ -60,7 +60,7 @@ struct MigraineCard<Content: View, Trailing: View>: View {
 struct MigraineQuietAction: View {
     let title: LocalizedStringKey
     let systemImage: String
-    var tint: Color = .mygraPurple
+    var tint: Color = .mygraPurpleInk
     let action: () -> Void
 
     var body: some View {

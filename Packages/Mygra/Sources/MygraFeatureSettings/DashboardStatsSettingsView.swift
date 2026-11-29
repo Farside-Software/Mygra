@@ -42,7 +42,7 @@ public struct DashboardStatsSettingsView: View {
             Section {
                 Button {
                     Haptics.lightImpact()
-                    withAnimation { order = DashboardStat.defaultOrder }
+                    MygraMotion.withAnimation { order = DashboardStat.defaultOrder }
                     persist()
                 } label: {
                     Label("Reset Order", systemImage: "arrow.counterclockwise")

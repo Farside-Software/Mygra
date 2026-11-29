@@ -92,6 +92,26 @@ extension View {
 
 // MARK: - Buttons
 
+extension Color {
+    /// The brand blue and purple are too light to carry white text (2.1:1 and 4.4:1) or to
+    /// read as text on the page, so buttons given a brand colour get the accessible
+    /// variant: a deeper fill for prominent buttons (white label), the ink for the rest
+    /// (tinted label). Any other tint passes through.
+    fileprivate func buttonTint(prominent: Bool) -> Color {
+        if self == Color.mygraBlue { return prominent ? Color.mygraBlueFill : Color.mygraBlueInk }
+        if self == Color.mygraPurple { return prominent ? Color.mygraPurpleFill : Color.mygraPurpleInk }
+        return self
+    }
+}
+
+extension View {
+    fileprivate func accessibleBrandTint(_ tint: Color, prominent: Bool) -> some View {
+        let resolved: Color = tint.buttonTint(prominent: prominent)
+        return self.tint(resolved)
+    }
+}
+
+
 #if os(iOS)
 extension View {
     /// The app's standard action-button treatment: native Liquid Glass button styles on
@@ -101,15 +121,15 @@ extension View {
     public func glassActionButton(tint: Color = .mygraBlue, prominent: Bool = true) -> some View {
         if #available(iOS 26.0, *) {
             if prominent {
-                buttonStyle(.glassProminent).tint(tint)
+                buttonStyle(.glassProminent).accessibleBrandTint(tint, prominent: true)
             } else {
-                buttonStyle(.glass).tint(tint)
+                buttonStyle(.glass).accessibleBrandTint(tint, prominent: false)
             }
         } else {
             if prominent {
-                buttonStyle(.borderedProminent).tint(tint)
+                buttonStyle(.borderedProminent).accessibleBrandTint(tint, prominent: true)
             } else {
-                buttonStyle(.bordered).tint(tint)
+                buttonStyle(.bordered).accessibleBrandTint(tint, prominent: false)
             }
         }
     }
@@ -119,9 +139,9 @@ extension View {
     @ContentBuilder
     public func glassActionButton(tint: Color = .mygraBlue, prominent: Bool = true) -> some View {
         if prominent {
-            buttonStyle(.borderedProminent).tint(tint)
+            buttonStyle(.borderedProminent).accessibleBrandTint(tint, prominent: true)
         } else {
-            buttonStyle(.bordered).tint(tint)
+            buttonStyle(.bordered).accessibleBrandTint(tint, prominent: false)
         }
     }
 }
@@ -250,9 +270,15 @@ public struct StatPillBackground: ViewModifier {
 }
 
 struct ShimmerModifier: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase: CGFloat = -1
 
     func body(content: Content) -> some View {
+        // Reduce Motion: no sweeping highlight, the placeholder just stays as it is.
+        if reduceMotion { content } else { shimmering(content) }
+    }
+
+    private func shimmering(_ content: Content) -> some View {
         content
             .overlay(
                 LinearGradient(

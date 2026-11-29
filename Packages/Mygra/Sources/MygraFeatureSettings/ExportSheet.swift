@@ -57,7 +57,7 @@ struct ExportSheet: View {
                 Image(systemName: systemImage)
                     .font(.system(size: 56))
                     .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(LinearGradient.mygraHorizontal)
+                    .foregroundStyle(LinearGradient.mygraInkHorizontal)
                     .accessibilityHidden(true)
                 VStack(spacing: Brand.Space.xs) {
                     Text(title)

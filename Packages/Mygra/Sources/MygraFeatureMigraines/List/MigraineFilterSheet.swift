@@ -124,7 +124,7 @@ struct MigraineFilterSheet: View {
                     Haptics.success()
                     apply(filter)
                 }
-                .foregroundStyle(.mygraBlue)
+                .foregroundStyle(.mygraBlueInk)
             }
         }
     }

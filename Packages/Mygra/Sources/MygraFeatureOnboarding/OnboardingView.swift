@@ -243,7 +243,7 @@ public struct OnboardingView: View {
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(Color.mygraPurple)
+                    .foregroundStyle(.mygraPurpleInk)
                     .hoverHighlight()
                     .accessibilityHint("Opens the Settings app where you can grant access")
                 }

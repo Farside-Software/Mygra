@@ -73,7 +73,7 @@ public final class StatusCenter {
             return
         }
         dismissTask?.cancel()
-        withAnimation(.easeInOut(duration: 0.2)) { currentToast = toast }
+        MygraMotion.withAnimation(.easeInOut(duration: 0.2)) { currentToast = toast }
         // A subtitle change is not announced on its own.
         AccessibilityNotification.Announcement(toast.message).post()
         dismissTask = Task { [weak self] in
@@ -98,7 +98,7 @@ public final class StatusCenter {
     /// Clears the status (not a pending alert).
     public func dismiss() {
         dismissTask?.cancel()
-        withAnimation(.easeInOut(duration: 0.2)) { currentToast = nil }
+        MygraMotion.withAnimation(.easeInOut(duration: 0.2)) { currentToast = nil }
     }
 
     public func dismissAlert() {

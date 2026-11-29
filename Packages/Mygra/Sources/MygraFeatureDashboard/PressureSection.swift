@@ -69,11 +69,11 @@ struct PressureSection: View {
         VStack(alignment: .leading, spacing: Brand.Space.md) {
             Button {
                 Haptics.lightImpact()
-                withAnimation(.snappy) { isExpanded.toggle() }
+                MygraMotion.withAnimation(.snappy) { isExpanded.toggle() }
             } label: {
                 HStack(spacing: Brand.Space.sm) {
                     Image(systemName: "chart.xyaxis.line")
-                        .foregroundStyle(.mygraBlue)
+                        .foregroundStyle(.mygraBlueInk)
                         .accessibilityHidden(true)
                     Text(collapsedSummary)
                         .font(.subheadline)
@@ -143,7 +143,7 @@ struct PressureSection: View {
                     y: .value("Pressure", sample.hpa * unit),
                     series: .value("Series", sample.date > now ? "Forecast" : "Recent")
                 )
-                .foregroundStyle(Color.mygraBlue)
+                .foregroundStyle(.mygraBlueInk)
                 .lineStyle(StrokeStyle(lineWidth: 2, dash: sample.date > now ? [4, 3] : []))
                 .interpolationMethod(.monotone)
             }
@@ -223,16 +223,16 @@ struct PressureSection: View {
         VStack(alignment: .leading, spacing: Brand.Space.md) {
             Button {
                 Haptics.lightImpact()
-                withAnimation(.snappy) { isTuning.toggle() }
+                MygraMotion.withAnimation(.snappy) { isTuning.toggle() }
             } label: {
                 HStack {
                     Label("Alert threshold", systemImage: "slider.horizontal.3")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.mygraPurple)
+                        .foregroundStyle(.mygraPurpleInk)
                     Spacer()
                     Image(systemName: "chevron.down")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(Color.mygraPurple)
+                        .foregroundStyle(.mygraPurpleInk)
                         .rotationEffect(.degrees(isTuning ? 180 : 0))
                         .accessibilityHidden(true)
                 }

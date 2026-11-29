@@ -52,7 +52,7 @@ struct TodayCardView: View {
     private var authorizedCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Label { Text("Today") } icon: { Image(systemName: "calendar").foregroundStyle(Color.mygraPurple) }
+                Label { Text("Today") } icon: { Image(systemName: "calendar").foregroundStyle(.mygraPurpleInk) }
                     .font(.headline)
                 Spacer()
                 Button {
@@ -70,11 +70,11 @@ struct TodayCardView: View {
                 }
                 .buttonStyle(.borderless)
                 .labelStyle(.iconOnly)
-                .foregroundStyle(.mygraPurple)
+                .foregroundStyle(.mygraPurpleInk)
                 .accessibilityLabel("Refresh health data")
 
                 Button {
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
+                    MygraMotion.withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) {
                         isQuickAddExpanded.toggle()
                     }
                 } label: {
@@ -82,7 +82,7 @@ struct TodayCardView: View {
                         Text("Quick Add")
                         Image(systemName: "chevron.down")
                             .rotationEffect(.degrees(isQuickAddExpanded ? 180 : 0))
-                            .animation(.easeInOut(duration: 0.2), value: isQuickAddExpanded)
+                            .mygraAnimation(.easeInOut(duration: 0.2), value: isQuickAddExpanded)
                     }
                 }
                 .glassActionButton(prominent: false)
@@ -110,7 +110,7 @@ struct TodayCardView: View {
                             )
                         }
                     }
-                    .animation(.snappy, value: stats)
+                    .mygraAnimation(.snappy, value: stats)
                 }
             } else {
                 HStack {
@@ -133,14 +133,14 @@ struct TodayCardView: View {
                         errorMessage: intakeError,
                         onAdd: onSaveIntake,
                         onCancel: {
-                            withAnimation {
+                            MygraMotion.withAnimation {
                                 onCancelIntake()
                                 isQuickAddExpanded = false
                             }
                         }
                     )
                 }
-                .transition(.verticalScaleFromTop)
+                .mygraTransition(.verticalScaleFromTop)
             }
         }
         .padding(Brand.Space.lg)

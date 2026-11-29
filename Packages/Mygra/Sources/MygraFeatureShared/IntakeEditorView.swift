@@ -133,7 +133,7 @@ public struct IntakeEditorView: View {
                 .onChange(of: value.wrappedValue) { _, _ in tick(gate) }
             AmountPill(text: display, tint: tint)
                 .frame(width: 140, alignment: .trailing)
-                .animation(.snappy(duration: 0.2), value: value.wrappedValue)
+                .mygraAnimation(.snappy(duration: 0.2), value: value.wrappedValue)
                 .accessibilityLabel(accessibility)
         }
     }
@@ -218,7 +218,7 @@ private struct AmountPill: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
             .background(.thinMaterial, in: Capsule())
-            .contentTransition(.numericText())
+            .mygraNumericText()
     }
 }
 

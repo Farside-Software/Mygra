@@ -202,13 +202,13 @@ public struct MigraineAssistantView: View {
             } label: {
                 Image(systemName: "paperplane.fill")
                     .font(.system(size: 16, weight: .semibold))
-                    .symbolEffect(.wiggle, value: sendEnabled)
+                    .mygraSymbolEffect(.wiggle, value: sendEnabled)
                     .foregroundStyle(.white.gradient)
                     .frame(width: 34, height: 34)
-                    .background(Circle().fill(sendEnabled ? Color.mygraBlue : Color.secondary.opacity(0.25)))
+                    .background(Circle().fill(sendEnabled ? Color.mygraBlueFill : Color.secondary.opacity(0.25)))
             }
             .buttonStyle(.plain)
-            .animation(.spring(response: 0.25, dampingFraction: 0.9), value: sendEnabled)
+            .mygraAnimation(.spring(response: 0.25, dampingFraction: 0.9), value: sendEnabled)
             .accessibilityLabel("Send")
             .disabled(!sendEnabled)
         }
@@ -236,7 +236,7 @@ public struct MigraineAssistantView: View {
                 }
                 .buttonStyle(.bordered)
                 .buttonBorderShape(.roundedRectangle(radius: 14))
-                .tint(.mygraBlue)
+                .tint(.mygraBlueInk)
             }
         }
         .padding(.horizontal, 12)
@@ -259,7 +259,7 @@ public struct MigraineAssistantView: View {
 
     private func scrollToBottom(proxy: ScrollViewProxy, animated: Bool = true) {
         if animated {
-            withAnimation(.easeOut(duration: 0.25)) {
+            MygraMotion.withAnimation(.easeOut(duration: 0.25)) {
                 proxy.scrollTo(Self.bottomID, anchor: .bottom)
             }
         } else {

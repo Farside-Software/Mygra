@@ -56,7 +56,7 @@ public struct MigraineEntryView: View {
                             onMigraineSaved(migraine)
                         }
                     }
-                    .tint(.mygraBlue)
+                    .tint(.mygraBlueInk)
                     .keyboardShortcut(.defaultAction)
                     .accessibilityIdentifier("saveMigraineButton")
                 }
@@ -130,7 +130,7 @@ public struct MigraineEntryView: View {
         Text(viewModel.greeting.isEmpty ? "We've got you." : viewModel.greeting)
                     .font(.system(.title3, design: .rounded, weight: .medium))
                     .italic()
-                    .foregroundStyle(LinearGradient.mygraHorizontal)
+                    .foregroundStyle(LinearGradient.mygraInkHorizontal)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.vertical, 8)
     }
@@ -158,7 +158,7 @@ public struct MigraineEntryView: View {
                     additions: $viewModel.additions,
                     onConfirmAdd: {
                         Haptics.success()
-                        withAnimation { viewModel.isEditingIntake = false }
+                        MygraMotion.withAnimation { viewModel.isEditingIntake = false }
                     },
                     onCancel: { viewModel.clearStagedIntake() }
                 )
@@ -198,7 +198,7 @@ public struct MigraineEntryView: View {
                 Text("\(viewModel.selectedTriggerCount) selected")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                    .contentTransition(.numericText())
+                    .mygraNumericText()
             }
         } header: {
             Label("Possible Triggers", systemImage: "exclamationmark.triangle")
@@ -257,7 +257,7 @@ public struct MigraineEntryView: View {
                 .foregroundStyle(viewModel.healthError == nil && viewModel.healthNotice == nil ? .primary : .secondary)
                 .font(.subheadline)
                 .transition(.opacity)
-                .animation(.easeInOut(duration: 0.2), value: viewModel.startDate)
+                .mygraAnimation(.easeInOut(duration: 0.2), value: viewModel.startDate)
 
             Spacer(minLength: 0)
 
@@ -271,7 +271,7 @@ public struct MigraineEntryView: View {
                 }
                 .font(.subheadline.weight(.semibold))
                 .buttonStyle(.plain)
-                .foregroundStyle(Color.mygraBlue)
+                .foregroundStyle(.mygraBlueInk)
             } else if !viewModel.isPullingHealth && (viewModel.healthError != nil || !zeroMetrics.isEmpty) {
                 Button {
                     viewModel.presentHealthInfo(latest: healthManager.latestData)

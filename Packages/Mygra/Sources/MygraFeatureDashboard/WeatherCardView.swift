@@ -57,7 +57,7 @@ struct WeatherCardView: View {
         HStack(spacing: Brand.Space.lg) {
             reading.condition.symbolView()
                 .font(.title)
-                .symbolEffect(.bounce, options: .repeat(1), value: bounceFlag)
+                .mygraSymbolEffect(.bounce, value: bounceFlag)
 
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {

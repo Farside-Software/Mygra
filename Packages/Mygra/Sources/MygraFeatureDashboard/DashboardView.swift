@@ -304,7 +304,7 @@ private struct StreakHeaderView: View {
                 case .ongoing:
                     Text("Migraine in progress")
                         .font(.title2.weight(.bold))
-                        .foregroundStyle(LinearGradient.mygraHorizontal)
+                        .foregroundStyle(LinearGradient.mygraInkHorizontal)
                     Text("Hang in there. Update your log as it changes.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -337,7 +337,7 @@ private struct StreakHeaderView: View {
     @ContentBuilder
     private func title(_ text: Text, accent: Bool = false) -> some View {
         if accent {
-            text.font(.title2.weight(.bold)).foregroundStyle(LinearGradient.mygraHorizontal)
+            text.font(.title2.weight(.bold)).foregroundStyle(LinearGradient.mygraInkHorizontal)
         } else {
             text.font(.title2.weight(.bold))
         }

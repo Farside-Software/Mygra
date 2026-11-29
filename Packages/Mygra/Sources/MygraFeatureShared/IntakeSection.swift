@@ -101,7 +101,7 @@ public struct IntakeSection: View {
                     Spacer()
                     Button("Add Consumption") {
                         Haptics.lightImpact()
-                        withAnimation { isEditing = true }
+                        MygraMotion.withAnimation { isEditing = true }
                     }
                     .glassActionButton(prominent: false)
                     Spacer()
@@ -118,12 +118,12 @@ public struct IntakeSection: View {
                     onAdd: onConfirmAdd,
                     onCancel: {
                         Haptics.lightImpact()
-                        withAnimation { isEditing = false }
+                        MygraMotion.withAnimation { isEditing = false }
                         onCancel()
                     }
                 )
-                .transition(.asymmetric(insertion: .scale, removal: .scale))
-                .animation(.snappy(duration: 0.25), value: isEditing)
+                .mygraTransition(.asymmetric(insertion: .scale, removal: .scale))
+                .mygraAnimation(.snappy(duration: 0.25), value: isEditing)
             }
         }
     }

@@ -81,7 +81,7 @@ struct ModifyMigraineSheetView: View {
                         Haptics.lightImpact()
                         validateAndSave()
                     }
-                    .tint(.mygraBlue)
+                    .tint(.mygraBlueInk)
                 }
             }
         }
@@ -130,7 +130,7 @@ struct ModifyMigraineSheetView: View {
                     additions: $additions,
                     onConfirmAdd: {
                         Haptics.success()
-                        withAnimation { isEditingIntake = false }
+                        MygraMotion.withAnimation { isEditingIntake = false }
                     },
                     onCancel: { additions = .none }
                 )

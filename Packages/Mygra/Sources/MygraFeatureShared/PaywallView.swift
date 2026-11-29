@@ -133,7 +133,7 @@ public struct PaywallView: View {
         VStack(spacing: Brand.Space.lg) {
             ZStack {
                 Circle()
-                    .fill(LinearGradient.mygra)
+                    .fill(LinearGradient.mygraFill)
                     .frame(width: 72, height: 72)
                     .shadow(color: Color.mygraPurple.opacity(0.35), radius: 16, y: 6)
                 Image(systemName: "sparkles")
@@ -145,7 +145,7 @@ public struct PaywallView: View {
             VStack(spacing: Brand.Space.xs) {
                 Text("Mygra Plus")
                     .font(.largeTitle.weight(.bold))
-                    .foregroundStyle(LinearGradient.mygraHorizontal)
+                    .foregroundStyle(LinearGradient.mygraInkHorizontal)
                 Text("Logging stays free forever. Plus adds the insight layer.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -177,7 +177,7 @@ public struct PaywallView: View {
                     Image(systemName: item.systemImage)
                         .font(.title3)
                         .symbolRenderingMode(.hierarchical)
-                        .foregroundStyle(LinearGradient.mygraHorizontal)
+                        .foregroundStyle(LinearGradient.mygraInkHorizontal)
                         .frame(width: 32)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
@@ -191,7 +191,7 @@ public struct PaywallView: View {
                     Spacer(minLength: 0)
                     Image(systemName: item == feature ? "checkmark.circle.fill" : "checkmark")
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(.mygraBlue)
+                        .foregroundStyle(.mygraBlueInk)
                         .accessibilityHidden(true)
                 }
                 .padding(.vertical, Brand.Space.sm)
@@ -272,7 +272,7 @@ public struct PaywallView: View {
             Image(systemName: "checkmark.seal.fill")
                 .font(.system(size: 56))
                 .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(LinearGradient.mygraHorizontal)
+                .foregroundStyle(LinearGradient.mygraInkHorizontal)
                 .accessibilityHidden(true)
             Text("You have Mygra Plus")
                 .font(.title2.weight(.bold))

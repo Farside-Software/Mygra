@@ -16,7 +16,7 @@ public struct TriggerPickerSection: View {
     let searchText: String
     let tint: Color
 
-    public init(selection: Binding<Set<MigraineTrigger>>, searchText: String = "", tint: Color = .mygraBlue) {
+    public init(selection: Binding<Set<MigraineTrigger>>, searchText: String = "", tint: Color = .mygraBlueInk) {
         _selection = selection
         self.searchText = searchText
         self.tint = tint
