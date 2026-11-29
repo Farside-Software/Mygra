@@ -204,7 +204,7 @@ struct MainView: View {
                     navigateToMigraine(id: ongoing.id)
                 } label: {
                     Label("Ongoing Migraine", systemImage: "waveform.path.ecg")
-                        .symbolEffect(.pulse, options: .repeating)
+                        .mygraPulse()
                 }
                 .tint(.mygraPurple)
                 .accessibilityIdentifier("ongoingMigraineButton")
@@ -338,7 +338,7 @@ private struct MigraineStatusAccessory: View {
                 HStack(spacing: Brand.Space.sm) {
                     Image(systemName: "waveform.path.ecg")
                         .symbolVariant(.fill)
-                        .foregroundStyle(LinearGradient.mygraHorizontal)
+                        .foregroundStyle(LinearGradient.mygraInkHorizontal)
                         .symbolEffect(.pulse, options: reduceMotion ? .nonRepeating : .repeating)
                         .accessibilityHidden(true)
                     if !isInline {
@@ -349,7 +349,7 @@ private struct MigraineStatusAccessory: View {
                         .font(.subheadline.weight(.semibold))
                         .monospacedDigit()
                         .foregroundStyle(.primary)
-                        .contentTransition(.numericText())
+                        .mygraNumericText()
                     if !isInline {
                         Spacer(minLength: 0)
                         Image(systemName: "chevron.right")
@@ -380,7 +380,7 @@ private struct MigraineStatusAccessory: View {
         Button(action: onLog) {
             Label("Log a Migraine", systemImage: "plus")
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(onTintedSurface ? AnyShapeStyle(.white) : AnyShapeStyle(Color.mygraPurple.mix(with: .black, by: 0.12)))
+                .foregroundStyle(onTintedSurface ? AnyShapeStyle(.white) : AnyShapeStyle(Color.mygraPurpleInk))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
                 .padding(.horizontal, Brand.Space.lg)
@@ -419,7 +419,7 @@ private struct DuoStatusStrip: View {
             .overlay {
                 // One capsule: the tinted glass is the control's only edge (the accessory draws
                 // no fill of its own here).
-                let tint = ongoing == nil ? Color.mygraPurple.mix(with: .black, by: 0.12) : Color.mygraPurple.opacity(0.5)
+                let tint = ongoing == nil ? Color.mygraPurpleFill : Color.mygraPurpleFill.opacity(0.5)
                 let chip = MigraineStatusAccessory(ongoing: ongoing, onOpenOngoing: onOpenOngoing, onLog: onLog, onTintedSurface: true)
                 if let fold = layout.foldCenterX {
                     // Open: centered in the leading pane, clear of the hinge.

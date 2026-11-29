@@ -129,7 +129,7 @@ public struct MigraineCalendarView: View {
             )
                 .padding(.horizontal)
                 .id(calendar.dateInterval(of: .month, for: displayedMonth)?.start ?? displayedMonth)
-                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
+                .mygraTransition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
                 .gesture(
                     DragGesture(minimumDistance: 40)
                         .onEnded { value in
@@ -175,7 +175,7 @@ public struct MigraineCalendarView: View {
                 }
             }
             .listStyle(.insetGrouped)
-            .animation(.snappy, value: selectedDate)
+            .mygraAnimation(.snappy, value: selectedDate)
         }
     }
 
@@ -184,14 +184,14 @@ public struct MigraineCalendarView: View {
     private func changeMonth(by value: Int) {
         guard let newMonth = calendar.date(byAdding: .month, value: value, to: displayedMonth) else { return }
         Haptics.lightImpact()
-        withAnimation(.snappy) {
+        MygraMotion.withAnimation(.snappy) {
             displayedMonth = newMonth
         }
     }
 
     private func goToToday() {
         Haptics.lightImpact()
-        withAnimation(.snappy) {
+        MygraMotion.withAnimation(.snappy) {
             displayedMonth = Date()
             selectedDate = Date()
         }
@@ -224,11 +224,11 @@ private struct MonthHeaderView: View {
             VStack(spacing: 2) {
                 Text(displayedMonth, format: .dateTime.month(.wide))
                     .font(.title2.weight(.bold))
-                    .contentTransition(.numericText())
+                    .mygraNumericText()
                 Text(displayedMonth, format: .dateTime.year())
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .contentTransition(.numericText())
+                    .mygraNumericText()
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
@@ -280,7 +280,7 @@ private struct FilterChip: View {
     var body: some View {
         Button {
             Haptics.lightImpact()
-            withAnimation(.snappy) { onTap() }
+            MygraMotion.withAnimation(.snappy) { onTap() }
         } label: {
             Text(label)
                 .font(.subheadline.weight(isSelected ? .semibold : .regular))
@@ -314,7 +314,7 @@ private struct MigraineCalendarRowView: View {
                 if migraine.isOngoing {
                     Label("Ongoing", systemImage: "waveform.path.ecg")
                         .font(.subheadline)
-                        .foregroundStyle(.mygraPurple)
+                        .foregroundStyle(.mygraPurpleInk)
                 } else if let duration = migraine.duration {
                     Label(MigraineDates.compactDurationString(duration), systemImage: "clock")
                         .font(.subheadline)

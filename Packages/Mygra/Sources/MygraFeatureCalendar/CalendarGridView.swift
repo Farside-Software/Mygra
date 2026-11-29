@@ -89,14 +89,14 @@ private struct DayCell: View {
     var body: some View {
         Button {
             Haptics.lightImpact()
-            withAnimation(.snappy) { onTap() }
+            MygraMotion.withAnimation(.snappy) { onTap() }
         } label: {
             VStack(spacing: 4) {
                 Text(calendar.component(.day, from: date), format: .number)
                     .font(height >= 56 ? .title3 : .body)
                     .fontWeight(isToday || isSelected ? .bold : .regular)
                     .monospacedDigit()
-                    .foregroundStyle(isSelected ? .white : (isToday ? .mygraBlue : .primary))
+                    .foregroundStyle(isSelected ? .white : (isToday ? .mygraBlueInk : .primary))
 
                 if migrainesForDay.isEmpty {
                     Color.clear.frame(height: height >= 56 ? 8 : 6)
@@ -119,7 +119,7 @@ private struct DayCell: View {
             .frame(height: height)
             .background(
                 RoundedRectangle(cornerRadius: Brand.Radius.chip, style: .continuous)
-                    .fill(isSelected ? AnyShapeStyle(LinearGradient.mygra) : AnyShapeStyle(isPeriodDay ? Color.pink.opacity(0.18) : Color.clear))
+                    .fill(isSelected ? AnyShapeStyle(LinearGradient.mygraFill) : AnyShapeStyle(isPeriodDay ? Color.pink.opacity(0.18) : Color.clear))
             )
             .overlay(alignment: .topTrailing) {
                 if isPeriodDay {
@@ -132,7 +132,7 @@ private struct DayCell: View {
             }
             .overlay(
                 RoundedRectangle(cornerRadius: Brand.Radius.chip, style: .continuous)
-                    .strokeBorder(isToday && !isSelected ? Color.mygraBlue.opacity(0.6) : Color.clear, lineWidth: 1.5)
+                    .strokeBorder(isToday && !isSelected ? Color.mygraBlueInk : Color.clear, lineWidth: 1.5)
             )
             .contentShape(RoundedRectangle(cornerRadius: Brand.Radius.chip, style: .continuous))
         }

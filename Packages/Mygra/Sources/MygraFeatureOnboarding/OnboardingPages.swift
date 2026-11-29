@@ -58,11 +58,11 @@ struct OnboardingFeaturePage: View {
         switch step {
         case .privacy:
             OnboardingFeatureCard {
-                OnboardingFeatureRow(icon: "iphone", tint: .mygraBlue, title: "On your device", detail: "Entries are stored here and in your own iCloud.", compact: compact)
+                OnboardingFeatureRow(icon: "iphone", tint: .mygraBlueInk, title: "On your device", detail: "Entries are stored here and in your own iCloud.", compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "person.fill.checkmark", tint: .mygraPurple, title: "Only you", detail: "Nobody else can open your journal.", compact: compact)
+                OnboardingFeatureRow(icon: "person.fill.checkmark", tint: .mygraPurpleInk, title: "Only you", detail: "Nobody else can open your journal.", compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "server.rack", tint: .mygraBlue, title: "No outside servers", detail: "Mygra doesn't send your health data to third parties.", compact: compact)
+                OnboardingFeatureRow(icon: "server.rack", tint: .mygraBlueInk, title: "No outside servers", detail: "Mygra doesn't send your health data to third parties.", compact: compact)
             }
         case .location:
             OnboardingFeatureCard {
@@ -82,7 +82,7 @@ struct OnboardingFeaturePage: View {
             OnboardingFeatureCard {
                 OnboardingFeatureRow(icon: "cloud.sun.fill", tint: .orange, title: "Weather alerts", detail: "A notice when conditions change.", compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "waveform.path.ecg", tint: .mygraPurple, title: "Live Activity", detail: "An ongoing migraine shows on your Lock Screen.", compact: compact)
+                OnboardingFeatureRow(icon: "waveform.path.ecg", tint: .mygraPurpleInk, title: "Live Activity", detail: "An ongoing migraine shows on your Lock Screen.", compact: compact)
             }
         case .complete:
             OnboardingFeatureCard {
@@ -90,7 +90,7 @@ struct OnboardingFeaturePage: View {
                 OnboardingRowDivider()
                 OnboardingFeatureRow(icon: "chart.line.uptrend.xyaxis", tint: .green, title: "Review your history", detail: "Calendar, charts and notes from your own entries.", compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "icloud.fill", tint: .mygraBlue, title: "Sync with iCloud", detail: "Your journal follows you across your devices.", compact: compact)
+                OnboardingFeatureRow(icon: "icloud.fill", tint: .mygraBlueInk, title: "Sync with iCloud", detail: "Your journal follows you across your devices.", compact: compact)
             }
         case .user:
             EmptyView()

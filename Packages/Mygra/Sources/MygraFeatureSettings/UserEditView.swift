@@ -150,10 +150,10 @@ private struct ListEditor: View {
                 }
                 .buttonStyle(.borderless)
                 .accessibilityLabel("Add")
-                .transition(.scale.combined(with: .opacity))
+                .mygraTransition(.scale.combined(with: .opacity))
             }
         }
-        .animation(.snappy, value: newItem.isEmpty)
+        .mygraAnimation(.snappy, value: newItem.isEmpty)
         ForEach(items, id: \.self) { item in
             Text(item)
                 .swipeActions(edge: .trailing, allowsFullSwipe: true) {

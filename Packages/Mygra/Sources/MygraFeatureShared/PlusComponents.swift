@@ -22,7 +22,7 @@ public struct PlusBadge: View {
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .foregroundStyle(.white)
-            .background(LinearGradient.mygraHorizontal, in: Capsule())
+            .background(LinearGradient.mygraFillHorizontal, in: Capsule())
             .accessibilityLabel(Text("Mygra Plus"))
     }
 }
@@ -43,7 +43,7 @@ public struct PlusLockedCard: View {
             Image(systemName: feature.systemImage)
                 .font(.title)
                 .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(LinearGradient.mygraHorizontal)
+                .foregroundStyle(LinearGradient.mygraInkHorizontal)
                 .frame(width: 36)
                 .accessibilityHidden(true)
 

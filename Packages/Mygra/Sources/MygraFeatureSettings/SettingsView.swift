@@ -173,7 +173,7 @@ public struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 } label: {
                     Label("Mygra Plus", systemImage: "sparkles")
-                        .labelStyle(.settingsIcon(.mygraPurple))
+                        .labelStyle(.settingsIcon(.mygraPurpleFill))
                 }
                 if subscription.currentPlan?.isSubscription == true {
                     Button {
@@ -181,7 +181,7 @@ public struct SettingsView: View {
                         viewModel.showManageSubscriptions = true
                     } label: {
                         Label("Manage Subscription", systemImage: "creditcard.fill")
-                            .labelStyle(.settingsIcon(.mygraBlue))
+                            .labelStyle(.settingsIcon(.mygraBlueFill))
                     }
                     .hoverHighlight()
                 }
@@ -192,7 +192,7 @@ public struct SettingsView: View {
                 } label: {
                     HStack {
                         Label("Get Mygra Plus", systemImage: "sparkles")
-                            .labelStyle(.settingsIcon(.mygraPurple))
+                            .labelStyle(.settingsIcon(.mygraPurpleFill))
                         Spacer()
                         Image(systemName: "chevron.right")
                             .font(.footnote.weight(.semibold))
@@ -313,7 +313,7 @@ public struct SettingsView: View {
             .hoverHighlight()
             SettingsRowLink(.tags) {
                 Label("Manage Tags", systemImage: "tag.fill")
-                    .labelStyle(.settingsIcon(.mygraPurple))
+                    .labelStyle(.settingsIcon(.mygraPurpleFill))
             }
             .hoverHighlight()
         } header: {
@@ -430,7 +430,7 @@ public struct SettingsView: View {
                 Label("Version", systemImage: "info.circle.fill")
                     .labelStyle(.settingsIcon(.gray))
             }
-            creditRow(title: "Developer", name: "Nick Molargik", url: "https://www.linkedin.com/in/nicholas-molargik/", systemImage: "hammer.fill", tint: .mygraBlue)
+            creditRow(title: "Developer", name: "Nick Molargik", url: "https://www.linkedin.com/in/nicholas-molargik/", systemImage: "hammer.fill", tint: .mygraBlueInk)
             creditRow(title: "Publisher", name: Company.legalName, url: Company.website.absoluteString, systemImage: "building.2.fill", tint: .indigo)
             Link(destination: Self.writeReviewURL) {
                 Label("Rate Mygra", systemImage: "star.fill")
@@ -439,7 +439,7 @@ public struct SettingsView: View {
             .accessibilityHint("Opens the App Store")
             ShareLink(item: Self.shareURL, message: Text("Mygra is a simple migraine diary for iPhone and Apple Watch.")) {
                 Label("Share Mygra", systemImage: "square.and.arrow.up.fill")
-                    .labelStyle(.settingsIcon(.mygraBlue))
+                    .labelStyle(.settingsIcon(.mygraBlueFill))
             }
         } header: {
             Text("About Mygra").id("about")
@@ -459,7 +459,7 @@ public struct SettingsView: View {
                         .accessibilityHidden(true)
                 }
             }
-            .foregroundStyle(.mygraBlue)
+            .foregroundStyle(.mygraBlueInk)
             .hoverHighlight()
             .accessibilityLabel(Text("\(name), opens in browser"))
         } label: {
@@ -638,7 +638,7 @@ private struct CloudSyncSection: View {
     private var statusColor: Color {
         switch cloudSync.syncStatus {
         case .idle: .secondary
-        case .syncing: .mygraBlue
+        case .syncing: .mygraBlueFill
         case .synced: .green
         case .error: .orange
         case .offline, .unavailable: .secondary
@@ -724,8 +724,8 @@ private struct FarewellView: View {
                 Image(systemName: "icloud.and.arrow.up")
                     .font(.system(size: 44))
                     .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(.mygraPurple)
-                    .symbolEffect(.pulse, options: .repeating)
+                    .foregroundStyle(.mygraPurpleInk)
+                    .mygraPulse()
                     .accessibilityHidden(true)
                 Text("Deleting your migraines from iCloud now.")
                     .font(.headline)
@@ -776,7 +776,7 @@ private struct UserEditSheet: View {
                         Haptics.success()
                         dismiss()
                     }
-                    .tint(.mygraBlue)
+                    .tint(.mygraBlueInk)
                 }
             }
         }

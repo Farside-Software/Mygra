@@ -33,7 +33,7 @@ struct DashboardWelcomeCard: View {
         HStack(alignment: .top, spacing: Brand.Space.md) {
             Image(systemName: symbol)
                 .font(.body)
-                .foregroundStyle(Color.mygraBlue)
+                .foregroundStyle(.mygraBlueInk)
                 .frame(width: 24)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
@@ -58,8 +58,8 @@ struct MonthGlanceCard: View {
                 HStack(alignment: .firstTextBaseline, spacing: Brand.Space.sm) {
                     Text("\(summary.thisMonth.count)")
                         .font(.system(size: 44, weight: .bold, design: .rounded))
-                        .foregroundStyle(LinearGradient.mygraHorizontal)
-                        .contentTransition(.numericText())
+                        .foregroundStyle(LinearGradient.mygraInkHorizontal)
+                        .mygraNumericText()
                     VStack(alignment: .leading, spacing: 0) {
                         Text(summary.thisMonth.count == 1 ? "migraine this month" : "migraines this month")
                             .font(.subheadline.weight(.semibold))
@@ -277,7 +277,7 @@ struct PlusTeaserRow: View {
             HStack(spacing: Brand.Space.md) {
                 Image(systemName: "sparkles")
                     .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(LinearGradient.mygraHorizontal)
+                    .foregroundStyle(LinearGradient.mygraInkHorizontal)
                     .frame(width: 24)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {

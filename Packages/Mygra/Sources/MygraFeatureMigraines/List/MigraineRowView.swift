@@ -12,6 +12,7 @@ import MygraCore
 import MygraDesignSystem
 
 struct MigraineRowView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(AppStorageKeys.useDayMonthYearDates) private var useDayMonthYearDates: Bool = false
 
     let migraine: Migraine
@@ -25,8 +26,8 @@ struct MigraineRowView: View {
                     if migraine.isOngoing {
                         Label("Ongoing", systemImage: "waveform.path.ecg")
                             .font(.subheadline.weight(.bold))
-                            .foregroundStyle(.mygraPurple)
-                            .symbolEffect(.pulse, options: .repeating)
+                            .foregroundStyle(.mygraPurpleInk)
+                            .mygraPulse()
                     } else {
                         Text(DateFormatting.compactDateTime(migraine.startDate, useDMY: useDayMonthYearDates))
                             .font(.subheadline.weight(.semibold))
@@ -81,7 +82,13 @@ struct MigraineRowView: View {
 
     @ContentBuilder
     private var severityBar: some View {
-        if migraine.isOngoing {
+        if migraine.isOngoing && reduceMotion {
+            // Reduce Motion: a steady bar, no 20 Hz pulse.
+            RoundedRectangle(cornerRadius: 3, style: .continuous)
+                .fill(Color.mygraPurple)
+                .frame(width: 6)
+                .accessibilityHidden(true)
+        } else if migraine.isOngoing {
             TimelineView(.periodic(from: .now, by: 1.0 / 20.0)) { context in
                 RoundedRectangle(cornerRadius: 3, style: .continuous)
                     .fill(pulseColor(at: context.date))
@@ -115,8 +122,8 @@ struct MigraineRowView: View {
         TimelineView(.periodic(from: .now, by: 1.0)) { context in
             Label(MigraineDates.durationString(context.date.timeIntervalSince(migraine.startDate), ticking: true), systemImage: "clock.fill")
                 .monospacedDigit()
-                .foregroundStyle(.mygraBlue)
-                .contentTransition(.numericText())
+                .foregroundStyle(.mygraBlueInk)
+                .mygraNumericText()
         }
     }
 

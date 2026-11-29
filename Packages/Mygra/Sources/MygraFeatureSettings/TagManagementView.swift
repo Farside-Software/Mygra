@@ -239,13 +239,13 @@ private struct ColorOptionButton: View {
                         Image(systemName: "checkmark")
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(.white)
-                            .transition(.scale.combined(with: .opacity))
+                            .mygraTransition(.scale.combined(with: .opacity))
                     }
                 }
                 .overlay(Circle().strokeBorder(.white.opacity(isSelected ? 0.9 : 0), lineWidth: 2).padding(2))
                 .scaleEffect(isSelected ? 1.08 : 1)
                 .shadow(color: isSelected ? color.opacity(0.5) : .clear, radius: 5)
-                .animation(.snappy, value: isSelected)
+                .mygraAnimation(.snappy, value: isSelected)
         }
         .buttonStyle(.plain)
         .hoverHighlight()

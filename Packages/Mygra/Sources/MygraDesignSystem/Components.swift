@@ -22,7 +22,7 @@ public struct InsightCard<Content: View>: View {
     public init(
         title: String? = nil,
         systemImage: String? = nil,
-        accent: Color = .mygraPurple,
+        accent: Color = .mygraPurpleInk,
         @ContentBuilder content: () -> Content
     ) {
         self.title = title
@@ -243,7 +243,7 @@ public struct StatTileView: View {
             } icon: {
                 Image(systemName: systemImage)
                     .foregroundStyle(color.gradient)
-                    .symbolEffect(.bounce, options: .repeat(1), value: bounceFlag)
+                    .mygraSymbolEffect(.bounce, value: bounceFlag)
             }
             .font(.subheadline)
 
@@ -376,7 +376,7 @@ public struct AppleIntelligenceSymbol: View {
 
     public var body: some View {
         Image(systemName: "apple.intelligence")
-            .symbolEffect(.pulse, isActive: isActive)
+            .mygraPulse(isActive: isActive)
             .foregroundStyle(AngularGradient.appleIntelligence)
     }
 }
@@ -385,6 +385,7 @@ public struct AppleIntelligenceSymbol: View {
 public struct AppleIntelligenceBadge: View {
     let isGenerating: Bool
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var animateGlow = false
 
     public init(isGenerating: Bool) {
@@ -400,8 +401,9 @@ public struct AppleIntelligenceBadge: View {
                 .overlay {
                     LinearGradient(colors: [.clear, .white.opacity(0.7), .clear], startPoint: .leading, endPoint: .trailing)
                         .mask(Text("Powered by Apple Intelligence").font(.caption))
-                        .opacity(animateGlow ? 1 : 0.2)
-                        .animation(.easeInOut(duration: 2).repeatForever(autoreverses: true), value: animateGlow)
+                        // Reduce Motion: a still, faint highlight instead of a glow that loops.
+                        .opacity(reduceMotion ? 0.2 : (animateGlow ? 1 : 0.2))
+                        .animation(reduceMotion ? nil : .easeInOut(duration: 2).repeatForever(autoreverses: true), value: animateGlow)
                 }
             if isGenerating {
                 ProgressView()
@@ -442,7 +444,7 @@ public struct WeatherAttributionView: View {
             Text("•")
                 .accessibilityHidden(true)
             Link("Legal", destination: URL(string: "https://weatherkit.apple.com/legal-attribution.html")!)
-                .foregroundStyle(.mygraPurple)
+                .foregroundStyle(.mygraPurpleInk)
                 .accessibilityLabel("Apple Weather legal attribution, opens in browser")
             Spacer()
         }
@@ -453,6 +455,7 @@ public struct WeatherAttributionView: View {
 
 /// A subtle animated highlight sweeping across a headline.
 public struct SparkleText: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let text: String
 
     public init(_ text: String) {
@@ -460,6 +463,19 @@ public struct SparkleText: View {
     }
 
     public var body: some View {
+        // Reduce Motion: plain headline, no sweeping highlight.
+        if reduceMotion {
+            Text(text)
+                .font(.title2)
+                .bold()
+                .foregroundStyle(.secondary)
+                .padding()
+        } else {
+            sparkling
+        }
+    }
+
+    private var sparkling: some View {
         TimelineView(.animation) { timeline in
             let percent = CGFloat(timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1))
             Text(text)
@@ -481,9 +497,26 @@ public struct SparkleText: View {
 
 /// Three pulsing dots for "assistant is typing".
 public struct TypingIndicator: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     public init() {}
 
     public var body: some View {
+        // Reduce Motion: three still dots instead of a wave.
+        if reduceMotion {
+            HStack(spacing: 6) {
+                ForEach(0..<3, id: \.self) { _ in
+                    Circle().fill(.red).frame(width: 6, height: 6)
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Assistant is typing")
+        } else {
+            waving
+        }
+    }
+
+    private var waving: some View {
         TimelineView(.animation) { timeline in
             let duration: TimeInterval = 1.5
             let phase = CGFloat((timeline.date.timeIntervalSinceReferenceDate / duration).truncatingRemainder(dividingBy: 1))

@@ -26,7 +26,7 @@ struct QuickBitsSectionView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Label { Text("Quick Bits") } icon: { Image(systemName: "lightbulb.max.fill").foregroundStyle(Color.mygraPurple) }
+                Label { Text("Quick Bits") } icon: { Image(systemName: "lightbulb.max.fill").foregroundStyle(.mygraPurpleInk) }
                     .font(.headline)
                 Spacer()
                 if insights.isRefreshing {
@@ -39,7 +39,7 @@ struct QuickBitsSectionView: View {
                     }
                     .buttonStyle(.borderless)
                     .labelStyle(.iconOnly)
-                    .foregroundStyle(.mygraPurple)
+                    .foregroundStyle(.mygraPurpleInk)
                     .accessibilityLabel("Refresh insights")
                 }
             }
@@ -146,7 +146,7 @@ struct QuickBitsSectionView: View {
     private func toggle(_ insight: Insight, key: String) {
         Haptics.lightImpact()
         let isExpanded = expandedKeys.contains(key)
-        withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
+        MygraMotion.withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) {
             if isExpanded {
                 expandedKeys.remove(key)
             } else {
@@ -157,7 +157,7 @@ struct QuickBitsSectionView: View {
         loadingKeys.insert(key)
         Task {
             let fetched = await insights.explanation(for: insight)
-            withAnimation(.easeInOut) {
+            MygraMotion.withAnimation(.easeInOut) {
                 if let fetched { explanations[key] = fetched }
                 loadingKeys.remove(key)
             }
@@ -208,7 +208,7 @@ private struct QuickBitExplanationBubble: View {
                             .font(.body)
                             .foregroundStyle(.secondary)
                     }
-                    .transition(.scale.combined(with: .opacity))
+                    .mygraTransition(.scale.combined(with: .opacity))
                 } else if let explanation {
                     VStack(alignment: .leading, spacing: 8) {
                         if !explanation.description.isEmpty {
@@ -220,7 +220,7 @@ private struct QuickBitExplanationBubble: View {
                         if !explanation.recommendation.isEmpty {
                             HStack(alignment: .top, spacing: 8) {
                                 Image(systemName: "sparkles")
-                                    .foregroundStyle(.mygraPurple)
+                                    .foregroundStyle(.mygraPurpleInk)
                                 Text(explanation.recommendation)
                                     .font(.body)
                                     .foregroundStyle(.secondary)
@@ -228,7 +228,7 @@ private struct QuickBitExplanationBubble: View {
                             }
                         }
                     }
-                    .transition(.scale.combined(with: .opacity))
+                    .mygraTransition(.scale.combined(with: .opacity))
                 }
             }
             .padding(Brand.Space.sm)

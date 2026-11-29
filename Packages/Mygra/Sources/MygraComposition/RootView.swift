@@ -52,7 +52,7 @@ public struct RootView: View {
             case .splash:
                 SplashView(onContinue: { advance(to: .onboarding) })
                     .id("splash")
-                    .transition(leadingTransition)
+                    .mygraTransition(leadingTransition)
                     .zIndex(1)
 
             case .onboarding:
@@ -61,13 +61,13 @@ public struct RootView: View {
                     advance(to: .main)
                 })
                 .id("onboarding")
-                .transition(leadingTransition)
+                .mygraTransition(leadingTransition)
                 .zIndex(1)
 
             case .main:
                 MainView(session: session)
                     .id("main")
-                    .transition(leadingTransition)
+                    .mygraTransition(leadingTransition)
                     .zIndex(0)
                     .onAppear { handleMainEntry() }
             }
@@ -86,7 +86,7 @@ public struct RootView: View {
     }
 
     private func advance(to stage: AppStage) {
-        withAnimation(.easeInOut(duration: 0.3)) {
+        MygraMotion.withAnimation(.easeInOut(duration: 0.3)) {
             appStage = stage
         }
     }

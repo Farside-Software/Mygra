@@ -48,7 +48,7 @@ struct InsightSectionView: View {
                             .textSelection(.enabled)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .contentTransition(.opacity)
-                            .transition(.opacity.combined(with: .move(edge: .top)))
+                            .mygraTransition(.opacity.combined(with: .move(edge: .top)))
                     }
                 }
                 .sensoryFeedback(.success, trigger: hasInsight && !isGenerating)

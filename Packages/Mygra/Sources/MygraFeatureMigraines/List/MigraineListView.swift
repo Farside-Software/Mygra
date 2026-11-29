@@ -275,7 +275,7 @@ public struct MigraineListView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .animation(.snappy, value: visible.map(\.id))
+        .mygraAnimation(.snappy, value: visible.map(\.id))
     }
 
     @ViewBuilder
