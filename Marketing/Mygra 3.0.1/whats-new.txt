@@ -1,0 +1,3 @@
+Mygra is easier to read and more comfortable to use.
+Text and buttons in the brand colours now have stronger contrast, and Increase Contrast makes them stronger still.
+With Reduce Motion on, Mygra no longer plays looping glows, sliding screens or pulsing indicators.
