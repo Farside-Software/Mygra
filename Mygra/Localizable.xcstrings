@@ -24884,30 +24884,6 @@
         }
       }
     },
-    "Mygra doesn't send your health data to third parties." : {
-      "extractionState" : "manual",
-      "shouldGenerateSymbol" : false,
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mygra no envía tus datos de salud a terceros."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mygra n’envoie pas vos données de santé à des tiers."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mygra はヘルスデータを第三者に送信しません。"
-          }
-        }
-      }
-    },
     "Mygra keeps your journal private." : {
       "extractionState" : "manual",
       "shouldGenerateSymbol" : false,
@@ -25000,30 +24976,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この片頭痛には薬の記録がありません。"
-          }
-        }
-      }
-    },
-    "No outside servers" : {
-      "extractionState" : "manual",
-      "shouldGenerateSymbol" : false,
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin servidores externos"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucun serveur externe"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "外部サーバーなし"
           }
         }
       }
@@ -27235,6 +27187,54 @@
         }
       },
       "shouldGenerateSymbol" : false
+    },
+    "No Farside servers" : {
+      "extractionState" : "manual",
+      "shouldGenerateSymbol" : false,
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin servidores de Farside"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun serveur de Farside"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farside のサーバーなし"
+          }
+        }
+      }
+    },
+    "No analytics. Weather comes from Apple, and sync runs through your own iCloud." : {
+      "extractionState" : "manual",
+      "shouldGenerateSymbol" : false,
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin analíticas. El clima viene de Apple y la sincronización usa tu propio iCloud."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune analyse. La météo vient d’Apple et la synchronisation passe par votre propre iCloud."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アナリティクスは使いません。天気情報は Apple から取得し、同期はお使いの iCloud で行われます。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"
