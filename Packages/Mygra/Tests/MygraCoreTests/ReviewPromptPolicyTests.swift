@@ -55,7 +55,8 @@ struct ReviewPromptPolicyTests {
         #expect(policy.shouldPrompt(for: .reportExported, hasOngoingMigraine: false))
         policy.markPrompted()
         #expect(!policy.shouldPrompt(for: .reportExported, hasOngoingMigraine: false))
-        // A new version is eligible again.
+        // A new version is eligible again once the 120-day cooldown has passed.
+        clock.advance(days: 121)
         let next = ReviewPromptPolicy(store: store, appVersion: "1.1", now: { clock.date })
         #expect(next.shouldPrompt(for: .reportExported, hasOngoingMigraine: false))
     }
@@ -92,6 +93,19 @@ struct ReviewPromptPolicyTests {
         let (policy, _, clock) = make()
         clock.advance(days: 3)
         #expect(policy.shouldPrompt(for: .reportExported, hasOngoingMigraine: false))
+    }
+
+    @Test func waitsOneHundredTwentyDaysBetweenPrompts() {
+        let store = MemoryStore()
+        let (first, _, clock) = make(version: "2.0", store: store)
+        clock.advance(days: 10)
+        #expect(first.shouldPrompt(for: .reportExported, hasOngoingMigraine: false))
+        first.markPrompted()
+        let (next, _, _) = make(version: "2.1", store: store, clock: clock)
+        clock.advance(days: 60)
+        #expect(!next.shouldPrompt(for: .reportExported, hasOngoingMigraine: false))
+        clock.advance(days: 61)
+        #expect(next.shouldPrompt(for: .reportExported, hasOngoingMigraine: false))
     }
 
     @Test func legacyFlagsMigrateSoThisVersionDoesNotPromptAgain() {

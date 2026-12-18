@@ -447,7 +447,7 @@ public struct SettingsView: View {
     }
 
     private static let writeReviewURL = URL(string: "https://apps.apple.com/app/id6747298583?action=write-review")!
-    private static let shareURL = Company.page("/go/mygra?ct=share_app")
+    private static let shareURL = Company.page("/go/mygra?ct=inapp_share")
 
     private func creditRow(title: LocalizedStringKey, name: String, url: String, systemImage: String, tint: Color) -> some View {
         LabeledContent {
@@ -532,6 +532,14 @@ public struct SettingsView: View {
             return try PDFReportRenderer.writeTemporaryFile(PDFReportRenderer.render(blocks))
         }
         if viewModel.export?.kind == .pdf {
+            noteReportExportedAfterSettling()
+        }
+    }
+
+    /// The export sheet rises first; the rating prompt waits a beat after it has settled.
+    private func noteReportExportedAfterSettling() {
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1.5))
             migraineData.noteReportExported()
         }
     }
@@ -542,7 +550,7 @@ public struct SettingsView: View {
             return try ExportFiles.writeTemporaryFile(Data(csv.utf8), fileExtension: "csv")
         }
         if viewModel.export?.kind == .csv {
-            migraineData.noteReportExported()
+            noteReportExportedAfterSettling()
         }
     }
 

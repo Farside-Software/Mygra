@@ -16,6 +16,8 @@ nonisolated public enum AppStorageKeys {
     public static let hasPromptedForExportReview = "Review.hasPromptedAfterFirstExport"
     /// App version (CFBundleShortVersionString) the rating prompt last appeared on.
     public static let lastPromptedVersion = "Review.lastPromptedVersion"
+    /// When the rating prompt last fired (seconds since 1970); enforces the cooldown.
+    public static let lastPromptedDate = "Review.lastPromptedDate"
     /// Seconds since 1970 of the first launch that recorded it.
     public static let firstLaunchDate = "Review.firstLaunchDate"
 
