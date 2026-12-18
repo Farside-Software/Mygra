@@ -4,7 +4,7 @@
 //
 //  When to ask for an App Store rating. The prompt is only ever shown at calm moments
 //  (never while logging, in Attack Mode, with a migraine ongoing, or from the paywall):
-//    - at most once per app version, and never within 3 days of first launch;
+//    - at most once per app version, at least 120 days apart, and never within 3 days of first launch;
 //    - after a PDF or CSV report export;
 //    - when the dashboard opens, the latest migraine ended 7+ days ago and 3+ are logged;
 //    - when viewing the summary of a migraine that ended 24+ hours ago.
@@ -22,6 +22,8 @@ nonisolated public struct ReviewPromptPolicy {
     }
 
     public static let minimumDaysSinceFirstLaunch = 3
+    /// Never more often than this, whatever the version.
+    public static let minimumDaysBetweenPrompts = 120
     public static let insightsMinimumDaysSinceLastMigraine = 7
     public static let insightsMinimumMigraines = 3
     public static let summaryMinimumHoursSinceEnd = 24
@@ -57,6 +59,11 @@ nonisolated public struct ReviewPromptPolicy {
         let firstLaunch = Date(timeIntervalSince1970: store.double(forKey: AppStorageKeys.firstLaunchDate))
         guard now().timeIntervalSince(firstLaunch) >= Double(Self.minimumDaysSinceFirstLaunch) * 86_400 else { return false }
 
+        if store.object(forKey: AppStorageKeys.lastPromptedDate) != nil {
+            let last = Date(timeIntervalSince1970: store.double(forKey: AppStorageKeys.lastPromptedDate))
+            guard now().timeIntervalSince(last) >= Double(Self.minimumDaysBetweenPrompts) * 86_400 else { return false }
+        }
+
         switch moment {
         case .reportExported:
             return true
@@ -72,5 +79,6 @@ nonisolated public struct ReviewPromptPolicy {
     /// Records that the prompt was shown on this version.
     public func markPrompted() {
         store.set(appVersion, forKey: AppStorageKeys.lastPromptedVersion)
+        store.set(now().timeIntervalSince1970, forKey: AppStorageKeys.lastPromptedDate)
     }
 }

@@ -62,7 +62,7 @@ struct OnboardingFeaturePage: View {
                 OnboardingRowDivider()
                 OnboardingFeatureRow(icon: "person.fill.checkmark", tint: .mygraPurpleInk, title: "Only you", detail: "Nobody else can open your journal.", compact: compact)
                 OnboardingRowDivider()
-                OnboardingFeatureRow(icon: "server.rack", tint: .mygraBlueInk, title: "No outside servers", detail: "Mygra doesn't send your health data to third parties.", compact: compact)
+                OnboardingFeatureRow(icon: "server.rack", tint: .mygraBlueInk, title: "No Farside servers", detail: "No analytics. Weather comes from Apple, and sync runs through your own iCloud.", compact: compact)
             }
         case .location:
             OnboardingFeatureCard {
